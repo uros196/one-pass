@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services\SensitiveData\Resolvers;
 
 use App\Contracts\SensitiveData\Resolvers\DataModel;

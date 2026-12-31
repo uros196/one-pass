@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\DataRegistrars;
 
 use App\Contracts\Models\DocumentDataContract;

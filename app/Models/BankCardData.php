@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use App\Casts\BasicEncryption;
@@ -75,7 +77,7 @@ class BankCardData extends Model implements HasSensitiveData, ExpirableDataContr
     /**
      * Get the masked card number.
      */
-    public function cardHiddenNumber(): Attribute
+    protected function cardHiddenNumber(): Attribute
     {
         return Attribute::get(function () {
             $identifier_length = strlen((string)$this->identifier);

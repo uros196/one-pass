@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services\Encryption\Challenge;
 
 use App\Http\Requests\Encryption\ChallengeSignatureRequest;

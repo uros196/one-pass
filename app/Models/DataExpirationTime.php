@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -40,7 +42,7 @@ class DataExpirationTime extends Model
     /**
      * Determine whether the associated data is expiring soon.
      */
-    public function isExpiringSoon(): Attribute
+    protected function isExpiringSoon(): Attribute
     {
         return Attribute::get(function () {
             return now()->diffInDays($this->expires_at) <= config('sensitive_data.expire_soon');

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Requests\Auth\Password;
 
 use App\Http\Requests\Auth\LoginRequest;

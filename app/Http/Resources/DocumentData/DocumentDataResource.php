@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Resources\DocumentData;
 
 use App\Models\IdCardDocument;

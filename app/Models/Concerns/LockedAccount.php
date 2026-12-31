@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models\Concerns;
 
 use App\Notifications\AccountLockedNotification;
@@ -28,7 +30,7 @@ trait LockedAccount
      */
     public function scopeIsAccountLocked(Builder $builder, string $email): bool
     {
-        return $builder->where('email', $email)->first()?->is_locked ?? false;
+        return (bool) ($builder->where('email', $email)->first()?->is_locked ?? false);
     }
 
     /**
