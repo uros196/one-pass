@@ -12,16 +12,12 @@ class FormRequestResolver implements DataFormRequest
     use InteractWithRequest;
 
     /**
-     * Holds resolved FormRequest object.
-     *
-     * @var FormRequest $resolvedRequest
+     * The resolved form request.
      */
     protected FormRequest $resolvedRequest;
 
     /**
-     * Get the resolved FormRequest object.
-     *
-     * @return FormRequest
+     * Get the resolved form request.
      */
     public function get(): FormRequest
     {
@@ -29,7 +25,7 @@ class FormRequestResolver implements DataFormRequest
     }
 
     /**
-     * Resolve FormRequest that's based on current data type.
+     * Resolve the form request for the current data type.
      *
      * @return $this
      * @throws BindingResolutionException
@@ -45,9 +41,7 @@ class FormRequestResolver implements DataFormRequest
     }
 
     /**
-     * Get 'HasSensitiveData' object.
-     *
-     * @return HasSensitiveData
+     * Get the model implementing HasSensitiveData.
      */
     protected function model(): HasSensitiveData
     {

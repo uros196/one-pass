@@ -4,16 +4,14 @@ namespace App\Configs\ExpirableData;
 
 use App\Contracts\SensitiveData\ExpirableNotificationContract;
 use App\Models\Concerns\HasDocumentData;
-use App\Models\IdCardDocument;
 use App\Services\SensitiveData\Router;
 use Illuminate\Database\Eloquent\Model;
 
 class DocumentProvider implements ExpirableNotificationContract
 {
     /**
-     * DocumentProvider constructor.
+     * Accept document models that share the same table.
      *
-     * @param IdCardDocument $model - IdCardDocument is a one of the many models that'd operate with the same table
      * @throws \Exception
      */
     public function __construct(protected Model $model)
@@ -24,9 +22,7 @@ class DocumentProvider implements ExpirableNotificationContract
     }
 
     /**
-     * Define an icon that will be displayed.
-     *
-     * @return string
+     * Get the icon to display.
      */
     public function icon(): string
     {
@@ -35,9 +31,7 @@ class DocumentProvider implements ExpirableNotificationContract
     }
 
     /**
-     * Define a name that will be displayed.
-     *
-     * @return string
+     * Get the name to display.
      */
     public function name(): string
     {
@@ -45,9 +39,7 @@ class DocumentProvider implements ExpirableNotificationContract
     }
 
     /**
-     * Define the edit/show link that will be routed to.
-     *
-     * @return string
+     * Get the link to edit or view the data.
      */
     public function link(): string
     {

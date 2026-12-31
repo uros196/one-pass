@@ -30,9 +30,7 @@ class DataExpirationTime extends Model
     ];
 
     /**
-     * Get the related connection associated with the model.
-     *
-     * @return BelongsTo
+     * Get the connection associated with the model.
      */
     public function sensitiveDataConnection(): BelongsTo
     {
@@ -40,9 +38,7 @@ class DataExpirationTime extends Model
     }
 
     /**
-     * Determine if the entity is expiring soon or not.
-     *
-     * @return Attribute
+     * Determine whether the associated data is expiring soon.
      */
     public function isExpiringSoon(): Attribute
     {

@@ -16,16 +16,12 @@ use Illuminate\Support\Arr;
 class Router
 {
     /**
-     * Router constructor.
-     *
-     * @param Request $request
+     * Create a router for the current request.
      */
     public function __construct(protected Request $request) {}
 
     /**
-     * Get the available sensitive data types
-     *
-     * @return array
+     * Get the available sensitive data types.
      */
     public static function getAvailableTypes(): array
     {
@@ -33,10 +29,7 @@ class Router
     }
 
     /**
-     * Get the type name assigned to the model.
-     *
-     * @param object|string $model_name
-     * @return string|null
+     * Get the data type assigned to a model.
      */
     public static function getTypeByModel(object|string $model_name): ?string
     {
@@ -50,10 +43,7 @@ class Router
     }
 
     /**
-     * Get the all available config that is related to the requested $type.
-     *
-     * @param string $type
-     * @return array
+     * Get the configuration for the requested data type.
      */
     public static function getConfigByType(string $type): array
     {
@@ -61,9 +51,7 @@ class Router
     }
 
     /**
-     * Resolve data FormRequest.
-     *
-     * @return DataFormRequest
+     * Resolve the form request for the current data type.
      */
     public static function resolveFormRequest(): DataFormRequest
     {
@@ -71,9 +59,7 @@ class Router
     }
 
     /**
-     * Resolve data Resource.
-     *
-     * @return DataResource
+     * Resolve the resource for the current data type.
      */
     public static function resolveResource(): DataResource
     {
@@ -81,9 +67,7 @@ class Router
     }
 
     /**
-     * Resolve data Registrar.
-     *
-     * @return DataRegistrar
+     * Resolve the registrar for the current data type.
      */
     public static function resolveRegistrar(): DataRegistrar
     {
@@ -91,9 +75,7 @@ class Router
     }
 
     /**
-     * Resolve data Model.
-     *
-     * @return DataModel
+     * Resolve the model for the current data type.
      */
     public static function resolveModel(): DataModel
     {

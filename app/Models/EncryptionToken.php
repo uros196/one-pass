@@ -21,10 +21,10 @@ class EncryptionToken extends Model
         'expires_at',
     ];
 
-/**
-    * Get the attributes that should be cast.
-    *
-    * @return array<string, string>
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
     */
     protected function casts(): array
     {
@@ -34,9 +34,7 @@ class EncryptionToken extends Model
         ];
     }
     /**
-     * Get related User.
-     *
-     * @return BelongsTo
+     * Get the related user.
      */
     public function user(): BelongsTo
     {

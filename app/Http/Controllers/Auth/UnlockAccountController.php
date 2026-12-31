@@ -13,10 +13,7 @@ use Inertia\Response;
 class UnlockAccountController extends Controller
 {
     /**
-     * Display unlocking account prompt (show to password confirmation field).
-     *
-     * @param UnlockAccountAuthorizationRequest $request
-     * @return RedirectResponse|Response
+     * Display the account unlock prompt with a password confirmation field.
      */
     public function show(UnlockAccountAuthorizationRequest $request): RedirectResponse|Response
     {
@@ -27,9 +24,6 @@ class UnlockAccountController extends Controller
 
     /**
      * Unlock the account.
-     *
-     * @param UnlockAccountRequest $request
-     * @return RedirectResponse
      */
     public function store(UnlockAccountRequest $request): RedirectResponse
     {

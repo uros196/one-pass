@@ -9,9 +9,8 @@ use Illuminate\Support\Facades\Redirect;
 class GenerateToken extends Controller
 {
     /**
-     * Generate encryption token
+     * Generate an encryption token.
      *
-     * @param ChallengeSignatureRequest $request
      * @return \Illuminate\Http\RedirectResponse
      */
     public function __invoke(ChallengeSignatureRequest $request)

@@ -10,9 +10,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 trait HasMorphedUser
 {
     /**
-     * Get the morphed related User.
-     *
-     * @return MorphToMany
+     * Get the related user through the polymorphic relationship.
      */
     public function user(): MorphToMany
     {
@@ -20,9 +18,7 @@ trait HasMorphedUser
     }
 
     /**
-     * Make the relation to the 'connections' table (where all connections are stored).
-     *
-     * @return MorphOne
+     * Get the polymorphic relation to the connections table.
      */
     public function dataConnection(): MorphOne
     {

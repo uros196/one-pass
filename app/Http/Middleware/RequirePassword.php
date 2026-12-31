@@ -12,10 +12,8 @@ class RequirePassword extends Middleware
      * On this way, we're tracking user's last activity and require password confirmation after timeout exceeded.
      * Otherwise, password confirmation will be required after timeout no matter if the user had some action or not.
      *
-     * @param $request
-     * @param $passwordTimeoutSeconds
-     *
-     * @return bool
+     * @param \Illuminate\Http\Request $request
+     * @param int|null $passwordTimeoutSeconds
      */
     protected function shouldConfirmPassword($request, $passwordTimeoutSeconds = null): bool
     {

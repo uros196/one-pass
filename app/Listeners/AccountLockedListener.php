@@ -11,27 +11,21 @@ use Illuminate\Support\Facades\Auth;
 class AccountLockedListener
 {
     /**
-     * Inform the user that his account is locked.
-     *
-     * @param Lockout $event
-     * @return void
+     * Notify the user that their account is locked.
      */
     public function handle(Lockout $event): void
     {
         $this->sendNotification($event->request);
 
-        // this message will be displayed on the login page
+        // Show this message on the login page.
         SystemAlert::warning(__('auth.locked'))->toSession();
 
-        // because we use this request in many scenarios, log out the user just in case
+        // Log out the user as a precaution because this request is used in several flows.
         Auth::logout();
     }
 
     /**
-     * Inform the user that his account has been locked.
-     *
-     * @param Request $request
-     * @return void
+     * Send the user an account-locked notification.
      */
     protected function sendNotification(Request $request): void
     {

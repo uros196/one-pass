@@ -13,9 +13,6 @@ class LoginDataResource extends JsonResource
      * Transform resource into an array.
      *
      * Used for populating a form.
-     *
-     * @param Request $request
-     * @return array
      */
     public function toArray(Request $request): array
     {

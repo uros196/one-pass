@@ -7,13 +7,11 @@ use Illuminate\Foundation\Auth\EmailVerificationRequest as FormRequest;
 class EmailVerificationRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
-     *
-     * @return bool
+     * Determine whether the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        // exclude ID from the URL
+        // Validate the email hash without checking the user ID in the URL.
         //
         // if (! hash_equals((string) $this->user()->getKey(), (string) $this->route('id'))) {
         //     return false;

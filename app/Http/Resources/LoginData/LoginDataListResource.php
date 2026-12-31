@@ -11,12 +11,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class LoginDataListResource extends JsonResource
 {
     /**
-     * Transform resource into an array.
-     *
-     * Used for listing.
-     *
-     * @param Request $request
-     * @return array
+     * Transform the resource into an array for a listing.
      */
     public function toArray(Request $request): array
     {
@@ -26,7 +21,7 @@ class LoginDataListResource extends JsonResource
             'name' => $this->name,
             'username' => $this->username,
             'url' => $this->url,
-            // TODO: add website favicon url
+            // TODO: Add the website favicon URL.
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

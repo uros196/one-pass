@@ -18,10 +18,7 @@ class DocumentDataRegistrar implements DataRegistrar
     use InteractWithRequest;
 
     /**
-     * Store Document data into DB.
-     *
-     * @param FormRequest $request
-     * @return Model
+     * Store document data in the database.
      */
     public function store(FormRequest $request): Model
     {
@@ -39,12 +36,7 @@ class DocumentDataRegistrar implements DataRegistrar
     }
 
     /**
-     * Update existing Document data.
-     *
-     * @param FormRequest $request
-     * @param Model $model
-     *
-     * @return void
+     * Update existing document data.
      */
     public function update(FormRequest $request, Model $model): void
     {
@@ -52,22 +44,18 @@ class DocumentDataRegistrar implements DataRegistrar
     }
 
     /**
-     * Get the list of the user Document data.
-     *
-     * @return Collection|LengthAwarePaginator
+     * Get the user's document data.
      */
     public function list(): Collection|LengthAwarePaginator
     {
         return auth()->user()->{$this->getDocModel()->relationName()}
-            // load relation that handles expiration date
+            // Load the relation that handles expiration dates.
             ->load('dataConnection.dataExpirationDate');
     }
 
     /**
-     * Get the current document empty model.
-     * We need this model for getting data that'd specific for the current doc type.
-     *
-     * @return DocumentDataContract
+     * Get an empty model for the current document type.
+     * This model provides data specific to that type.
      */
     protected function getDocModel(): DocumentDataContract
     {

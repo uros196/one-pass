@@ -8,11 +8,7 @@ use App\Services\SensitiveData\WatchExpirationTime;
 class ExpirableDataObserver
 {
     /**
-     * Remember data expiration time so we can inform the user when that
-     * date comes close.
-     *
-     * @param ExpirableDataContract $model
-     * @return void
+     * Track the data's expiration date so the user can be notified before it expires.
      */
     public function updated(ExpirableDataContract $model): void
     {

@@ -8,24 +8,18 @@ use Illuminate\Support\Carbon;
 class WatchExpirationTime
 {
     /**
-     * Remember data expiration time so we can inform the user when that
-     * date comes close.
-     *
-     * @param ExpirableDataContract $model
-     * @return void
+     * Track the data's expiration date so the user can be notified before it expires.
      */
     public function __invoke(ExpirableDataContract $model): void
     {
         $date = $model->dataExpiresAt();
 
-        // if the user is not provided to us expiration date,
-        // such a date will be skipped
+        // Skip tracking when no expiration date is provided.
         if (is_null($date)) {
             return;
         }
 
-        // if the date is provided as string, it will be transformed into DateTime
-        // so we can easily adapt the date format we need
+        // Convert string dates to Carbon for consistent date handling.
         if (is_string($date)) {
             $date = Carbon::parse($date);
         }

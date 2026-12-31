@@ -13,9 +13,7 @@ use Illuminate\Support\Str;
 class VerifyMasterPasswordRule implements ValidationRule
 {
     /**
-     * VerifyMasterPasswordRule constructor.
-     *
-     * @param Request $request
+     * Create the validation rule for the current request.
      */
     public function __construct(protected Request $request) {}
 
@@ -32,7 +30,7 @@ class VerifyMasterPasswordRule implements ValidationRule
         ]);
 
         if (!$attempt) {
-            // increase a failed login attempt
+            // Record a failed login attempt.
             RateLimiter::hit($this->throttleKey());
             $this->failedAttempt($fail);
 
@@ -44,10 +42,7 @@ class VerifyMasterPasswordRule implements ValidationRule
     }
 
     /**
-     * Ensure the login request is not rate limited.
-     *
-     * @param Closure $fail
-     * @return void
+     * Handle a failed password attempt and lock the account when attempts are exhausted.
      */
     protected function failedAttempt(Closure $fail): void
     {
@@ -56,22 +51,19 @@ class VerifyMasterPasswordRule implements ValidationRule
             return;
         }
 
-        // market user's account as locked
+        // Mark the user's account as locked.
         $this->request->user()->markAsLocked();
 
         event(new Lockout($this->request));
 
-        // remove rate limiter when an account is locked
-        // if the user reacts immediately, he can enter the password without waiting
+        // Clear the rate limiter after locking the account so the user can retry immediately.
         RateLimiter::clear($this->throttleKey());
 
         $fail(__('auth.locked'));
     }
 
     /**
-     * Get the rate limiting throttle key for the request.
-     *
-     * @return string
+     * Get the rate-limiting key for the request.
      */
     protected function throttleKey(): string
     {

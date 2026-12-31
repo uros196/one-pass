@@ -26,9 +26,6 @@ class AccountLockedNotification extends Notification
 
     /**
      * Get the mail representation of the notification.
-     *
-     * @param User $user
-     * @return MailMessage
      */
     public function toMail(User $user): MailMessage
     {
@@ -41,10 +38,7 @@ class AccountLockedNotification extends Notification
     }
 
     /**
-     * Make the URL for unlocking account.
-     *
-     * @param User $user
-     * @return string
+     * Create the account-unlocking URL.
      */
     protected function unlockingUrl(User $user): string
     {
@@ -52,7 +46,7 @@ class AccountLockedNotification extends Notification
             'unlock-account.confirm',
             Carbon::now()->addDays(config('auth.unlock_link_expire')),
             [
-                // encrypt the email so we can decrypt it while validating a user in 'unlocking' process
+                // Encrypt the email address for validation during account unlocking.
                 'hash' => encrypt($user->email)
             ]
         );

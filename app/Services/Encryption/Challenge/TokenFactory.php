@@ -7,11 +7,7 @@ use App\Models\EncryptionToken;
 class TokenFactory
 {
     /**
-     * Verify token validity.
-     *
-     * @param EncryptionToken $model
-     * @param string $token
-     * @return bool
+     * Verify that the token matches the stored value.
      */
     public static function verify(EncryptionToken $model, string $token): bool
     {
@@ -19,10 +15,7 @@ class TokenFactory
     }
 
     /**
-     * Check if the token is expired or not.
-     *
-     * @param EncryptionToken $model
-     * @return bool
+     * Check whether the token has expired.
      */
     public static function isExpired(EncryptionToken $model): bool
     {
@@ -30,12 +23,9 @@ class TokenFactory
     }
 
     /**
-     * Extend token life.
+     * Extend the token's lifetime.
      *
-     * @deprecated Token now has a fixed lifetime span
-     *
-     * @param EncryptionToken $model
-     * @return void
+     * @deprecated The token now has a fixed lifetime.
      */
     public static function extendTokenLife(EncryptionToken $model): void
     {
@@ -46,10 +36,7 @@ class TokenFactory
     }
 
     /**
-     * Update the last time when token is used.
-     *
-     * @param EncryptionToken $model
-     * @return void
+     * Update when the token was last used.
      */
     public static function lastUsed(EncryptionToken $model): void
     {
@@ -59,10 +46,7 @@ class TokenFactory
     }
 
     /**
-     * Create hashed token that we're storing into DB.
-     *
-     * @param string $token
-     * @return string
+     * Create the token hash stored in the database.
      */
     public static function create(string $token): string
     {
@@ -70,11 +54,7 @@ class TokenFactory
     }
 
     /**
-     * Salt the token with the data from the request,
-     * so it cannot be used outside the environment where is it created.
-     *
-     * @param string $token
-     * @return string
+     * Include the request IP in the token salt to restrict it to that IP.
      */
     public static function salt(string $token): string
     {

@@ -24,37 +24,30 @@ class ActivityCheckController extends Controller implements HasMiddleware
     }
 
     /**
-     * Check user last password confirmation, and request it if needed.
-     *
-     * @param Request $request
-     * @return JsonResponse
+     * Check when the user last confirmed their password and request confirmation if needed.
      */
     public function __invoke(Request $request): JsonResponse
     {
-        // if the session expired
+        // Redirect to login if the session has expired.
         if (!Auth::guard()->check()) {
             return $this->intended(route('login'));
         }
 
-        // if the use confirmed password long ago (needs new confirmation)
+        // Request password confirmation when the previous confirmation has expired.
         if (app(PasswordService::class)->shouldConfirm($request)) {
             return $this->intended(route('password.confirm'));
         }
 
-        // return an empty response with status code 200
+        // Return an empty response with status code 200.
         return response()->json();
     }
 
     /**
-     * Remember 'intended URL' and create JSON response.
-     *
-     * @param string $redirect
-     * @return JsonResponse
+     * Remember the intended URL and create a JSON response.
      */
     protected function intended(string $redirect): JsonResponse
     {
-        // use 'guest' function to remember intended URL
-        // so it can be properly redirected after confining a password (or login)
+        // Use the guest function to remember the intended URL for redirection after password confirmation or login.
         redirect()->guest($redirect);
 
         return response()->json(compact('redirect'), 401);

@@ -9,8 +9,6 @@ class BankCardDataRequest extends FormRequest
 {
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
     public function rules(): array
     {
@@ -27,12 +25,10 @@ class BankCardDataRequest extends FormRequest
 
     /**
      * Prepare the data for validation.
-     *
-     * @return void
      */
     protected function prepareForValidation(): void
     {
-        // remove all extra whitespace
+        // Remove extra whitespace.
         $this->merge([
             'number' => Str::squish(str_replace(' ', '', $this->input('number')))
         ]);

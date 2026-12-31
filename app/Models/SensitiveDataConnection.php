@@ -19,9 +19,7 @@ class SensitiveDataConnection extends MorphPivot
     protected $table = 'sensitive_data_connections';
 
     /**
-     * Get the User associated with the model.
-     *
-     * @return BelongsTo
+     * Get the user associated with the model.
      */
     public function user(): BelongsTo
     {
@@ -30,8 +28,6 @@ class SensitiveDataConnection extends MorphPivot
 
     /**
      * Get the related sensitive data.
-     *
-     * @return MorphTo
      */
     public function connectable(): MorphTo
     {
@@ -39,9 +35,7 @@ class SensitiveDataConnection extends MorphPivot
     }
 
     /**
-     * Get the related expiration time associated with the model.
-     *
-     * @return HasOne
+     * Get the expiration record for this connection.
      */
     public function dataExpirationDate(): HasOne
     {
@@ -50,16 +44,13 @@ class SensitiveDataConnection extends MorphPivot
 
     /**
      * Perform any actions required after the model boots.
-     *
-     * @return void
      */
     protected static function booted(): void
     {
-        // listen model 'created' event
+        // Listen for the model's created event.
         self::created(function (SensitiveDataConnection $model) {
 
-            // if the data model implements 'ExpirableDataContract', it means that it has
-            // the data that can expire, and we must remember that so we can inform the user when time comes
+            // If the data model implements ExpirableDataContract, track it so the user can be notified when it expires.
             if ($model->connectable instanceof ExpirableDataContract) {
                 $watch = app(WatchExpirationTime::class);
                 $watch($model->connectable);

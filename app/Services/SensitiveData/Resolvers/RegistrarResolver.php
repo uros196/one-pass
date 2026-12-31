@@ -10,9 +10,7 @@ class RegistrarResolver
     use InteractWithRequest;
 
     /**
-     * Get resolved DataRegistrar object that's based on the data type.
-     *
-     * @return DataRegistrar
+     * Get the registrar for the current data type.
      */
     public function resolve(): DataRegistrar
     {
@@ -20,9 +18,7 @@ class RegistrarResolver
     }
 
     /**
-     * Get 'HasSensitiveData' object.
-     *
-     * @return HasSensitiveData
+     * Get the model implementing HasSensitiveData.
      */
     protected function model(): HasSensitiveData
     {

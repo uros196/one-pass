@@ -11,12 +11,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class BankCardDataListResource extends JsonResource
 {
     /**
-     * Transform resource into an array.
-     *
-     * Used for listing.
-     *
-     * @param Request $request
-     * @return array
+     * Transform the resource into an array for a listing.
      */
     public function toArray(Request $request): array
     {
@@ -29,7 +24,7 @@ class BankCardDataListResource extends JsonResource
             'holder_name' => $this->holder_name,
             'is_expiring_soon' => $this->dataConnection->dataExpirationDate->is_expiring_soon
 
-            // TODO: card type and card image based on the type
+            // TODO: Include the card type and image.
         ];
     }
 }

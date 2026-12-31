@@ -9,18 +9,14 @@ use Illuminate\Http\Request;
 class LockoutScreenController extends Controller
 {
     /**
-     * Lockout user's screen.
-     *
-     * @param Request $request
-     * @return RedirectResponse
+     * Display the account lockout screen.
      */
     public function __invoke(Request $request): RedirectResponse
     {
-        // reset last password confirmation
+        // Reset the last password confirmation timestamp.
         $request->session()->put('auth.password_confirmed_at', 0);
 
-        // remember the previous URL (before lockout) so we can return
-        // the user where it has been
+        // Remember the previous URL so the user can return to it after confirming the password.
         redirect()->setIntendedUrl(url()->previous());
 
         return redirect()->route('password.confirm');

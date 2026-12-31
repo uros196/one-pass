@@ -19,20 +19,20 @@ class EventServiceProvider extends ServiceProvider
      * @var array<class-string, array<int, class-string>>
      */
     protected array $listen = [
-        // handle user registration
+        // Handle user registration.
         Registered::class => [
             SendEmailVerificationNotification::class,
             CreateEncryptionKeyListener::class
         ],
-        // handle account verification
+        // Handle account verification.
         Verified::class => [
 
         ],
-        // handle password reset
+        // Handle password reset events.
         PasswordReset::class => [
-            // TODO: start the process of making a new key and re-encrypting user's data
+            // TODO: Create a new key and re-encrypt the user's data.
         ],
-        // handle exceeded maximum login attempts
+        // Handle lockout events.
         Lockout::class => [
             AccountLockedListener::class
         ]

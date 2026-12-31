@@ -8,9 +8,7 @@ use Illuminate\Validation\Rules\Password;
 class PredefinedRule
 {
     /**
-     * List of the predefined validation rules for 'password' validation.
-     *
-     * @return array
+     * Return the predefined validation rules for passwords.
      */
     public static function password(): array
     {
@@ -22,12 +20,8 @@ class PredefinedRule
     }
 
     /**
-     * List of the predefined validation rules for 'email' validation.
-     *
-     * @param string $model
-     * @param string $column - column for unique validation
-     *
-     * @return array
+     * Return the predefined validation rules for email addresses.
+     * The column is used for the uniqueness check.
      */
     public static function email(string $model, string $column = 'NULL'): array
     {

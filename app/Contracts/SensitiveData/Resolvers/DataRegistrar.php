@@ -10,27 +10,17 @@ use Illuminate\Support\Collection;
 interface DataRegistrar
 {
     /**
-     * Store sensitive data into DB.
-     *
-     * @param FormRequest $request
-     * @return Model
+     * Store sensitive data in the database.
      */
     public function store(FormRequest $request): Model;
 
     /**
      * Update existing sensitive data.
-     *
-     * @param FormRequest $request
-     * @param Model $model
-     *
-     * @return void
      */
     public function update(FormRequest $request, Model $model): void;
 
     /**
-     * Get the list of the data.
-     *
-     * @return Collection|LengthAwarePaginator
+     * List the user's sensitive data.
      */
     public function list(): Collection|LengthAwarePaginator;
 }

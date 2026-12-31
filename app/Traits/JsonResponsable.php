@@ -9,12 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 trait JsonResponsable
 {
     /**
-     * Success response method.
-     *
-     * @param mixed $result
-     * @param string|null $message
-     *
-     * @return JsonResponse
+     * Return a successful JSON response.
      */
     public function sendResponse(mixed $result = null, ?string $message = null): JsonResponse
     {
@@ -31,13 +26,7 @@ trait JsonResponsable
     }
 
     /**
-     * Return error response.
-     *
-     * @param string|null $error
-     * @param mixed $errorMessages
-     * @param int $code
-     *
-     * @return JsonResponse
+     * Return an error JSON response.
      */
     public function sendError(?string $error = null, mixed $errorMessages = [], int $code = 404): JsonResponse
     {

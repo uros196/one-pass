@@ -8,10 +8,7 @@ use Illuminate\Encryption\Encrypter as BaseEncrypter;
 class Encrypter extends BaseEncrypter
 {
     /**
-     * Check if the data can be decrypted.
-     *
-     * @param string $data
-     * @return bool
+     * Check whether the data can be decrypted.
      */
     public function canDecrypt(string $data): bool
     {

@@ -14,9 +14,7 @@ class DataExpireSoonNotification extends Notification
     use Queueable;
 
     /**
-     * Create a new notification instance.
-     *
-     * @param ExpirableDataContract $model
+     * Create a notification for expiring data.
      */
     public function __construct(protected ExpirableDataContract $model) {}
 
@@ -32,13 +30,10 @@ class DataExpireSoonNotification extends Notification
 
     /**
      * Get the mail representation of the notification.
-     *
-     * @param User $user
-     * @return MailMessage
      */
     public function toMail(User $user): MailMessage
     {
-        // TODO: improve this notification to looks nice
+        // TODO: Improve the notification's appearance.
 
         $provider = $this->model->expireNotificationDataProvider();
         $days = (int) ceil(now()->diffInDays($this->expirationDate()));
@@ -50,9 +45,7 @@ class DataExpireSoonNotification extends Notification
     }
 
     /**
-     * Get expiration date.
-     *
-     * @return Carbon
+     * Get the expiration date.
      */
     protected function expirationDate(): Carbon
     {

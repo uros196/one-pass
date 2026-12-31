@@ -32,27 +32,23 @@ class ChallengeSignatureRequest extends FormRequest
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
     public function rules(): array
     {
         return [
             'validate_all' => 'boolean',
 
-            // required while generating encryption token
+            // Required when generating an encryption token.
             'master_password' => [
-                // this field will be excluded from the 'validate' and 'validated'
-                // if 'encryption_token' is present in the request and validate ALL is not requested
+                // Exclude this field when the request includes an encryption token and validate_all is false.
                 $this->excludeWith('encryption_token'),
                 'required',
                 new VerifyMasterPasswordRule($this)
             ],
 
-            // required while decrypting a Challenge Signature
+            // Required when decrypting a challenge signature.
             'encryption_token' => [
-                // this field will be excluded from the 'validate' and 'validated'
-                // if 'master_password' is present in the request and validate ALL is not requested
+                // Exclude this field when the request includes a master password and validate_all is false.
                 $this->excludeWith('master_password'),
                 'required',
                 new VerifyChallengeEncryptionTokenRule($this)
@@ -62,14 +58,10 @@ class ChallengeSignatureRequest extends FormRequest
 
     /**
      * Prepare data for validation.
-     *
-     * @return void
      */
     protected function prepareForValidation(): void
     {
-        // get the encryption token from the header (if exist) and merge if
-        // with request for further validation
-        // is not required to send token via header (it is optional)
+        // Merge the optional encryption token header into the request for validation.
         if ($token = $this->header('X-ENCRYPT-TOKEN')) {
             $this->merge([
                 'encryption_token' => $token
@@ -89,22 +81,17 @@ class ChallengeSignatureRequest extends FormRequest
 
     /**
      * Handle a passed validation attempt.
-     *
-     * @return void
      */
     protected function passedValidation(): void
     {
-        // if token pass the validation, extend its life
+        // Record when the token was last used after validation succeeds.
         if ($this->validated('encryption_token', false)) {
             TokenFactory::lastUsed($this->user()->encryptionToken);
         }
     }
 
     /**
-     * Determine if the attribute under the validation needs to be excluded from it.
-     *
-     * @param string $attribute
-     * @return ExcludeIf
+     * Determine whether to exclude an attribute from validation.
      */
     protected function excludeWith(string $attribute): ExcludeIf
     {

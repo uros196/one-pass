@@ -53,12 +53,10 @@ class LoginData extends Model implements HasSensitiveData
     }
 
     /**
-     * Define the list (or single) of the JsonResources.
+     * Define the resource class or a resource for each operation.
      *
      * Available array keys: index, show, edit.
      * If you use an array, all keys must be present.
-     *
-     * @return string|array
      */
     public function dataResource(): string|array
     {
@@ -70,12 +68,10 @@ class LoginData extends Model implements HasSensitiveData
     }
 
     /**
-     * Define the list (or single) of the FormRequests.
+     * Define the form request class or a request for each operation.
      *
      * Available array keys: store and update.
      * If you use an array, all keys must be present.
-     *
-     * @return string|array
      */
     public function dataFormRequest(): string|array
     {
@@ -84,8 +80,6 @@ class LoginData extends Model implements HasSensitiveData
 
     /**
      * Define the data registrar.
-     *
-     * @return string
      */
     public function dataRegistrar(): string
     {

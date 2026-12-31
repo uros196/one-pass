@@ -24,9 +24,7 @@ enum BankCardTypes: string
     case CABAL = 'cabal';
 
     /**
-     * Get the credit card nice name based on its type.
-     *
-     * @return string|null
+     * Get the display name for this card type.
      */
     public function niceName(): ?string
     {
@@ -34,9 +32,7 @@ enum BankCardTypes: string
     }
 
     /**
-     * Get the credit card config based on its type.
-     *
-     * @return CreditCardTypeConfig|null
+     * Get the configuration for this card type.
      */
     public function config(): ?CreditCardTypeConfig
     {

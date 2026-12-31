@@ -7,16 +7,12 @@ use Illuminate\Http\Resources\Json\JsonResource;
 interface HasSearchableFields
 {
     /**
-     * Define the list of the searchable fields (or a single field).
-     *
-     * @return array|string
+     * Define the searchable field or fields.
      */
     public function fields(): array|string;
 
     /**
-     * Define search response structure.
-     *
-     * @return JsonResource
+     * Define the search response structure.
      */
     public function searchResponse(): JsonResource;
 }

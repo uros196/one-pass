@@ -17,9 +17,7 @@ class IdCardDocument extends Model implements HasSensitiveData, DocumentDataCont
     use HasDocumentData;
 
     /**
-     * Define for a witch document type model is responsible.
-     *
-     * @return DocumentTypes
+     * Define which document type this model is responsible for.
      */
     public static function documentType(): DocumentTypes
     {
@@ -27,9 +25,7 @@ class IdCardDocument extends Model implements HasSensitiveData, DocumentDataCont
     }
 
     /**
-     * Define relation name on the User model.
-     *
-     * @return string
+     * Define the relation name on the User model.
      */
     public function relationName(): string
     {

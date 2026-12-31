@@ -8,57 +8,41 @@ class EncryptionKey
 {
     /**
      * Default encryption algorithm.
-     *
-     * @var string $algorithm
      */
     protected string $algorithm = 'sha256';
 
     /**
      * Default number of iterations.
-     *
-     * @var int $iterations
      */
     protected int $iterations = 10000;
 
     /**
      * Default generated key length.
-     *
-     * @var int $length
      */
     protected int $length = 32;
 
     /**
      * Request binary output by default.
-     *
-     * @var bool $binary
      */
     protected bool $binary = true;
 
     /**
      * Sign the final encryption key with the unique signature.
-     *
-     * @var string|null $signature
      */
     protected ?string $signature = null;
 
     /**
      * Final generated encryption key.
-     *
-     * @var string|null $encryption_key
      */
     protected ?string $encryption_key = null;
 
     /**
-     * EncryptionKey constructor.
-     *
-     * @param string $public_key
+     * Create an encryption key from a public key.
      */
     public function __construct(protected string $public_key) {}
 
     /**
-     * Make the public key.
-     *
-     * @return self
+     * Create a random public key.
      */
     public static function makePublicKey(): self
     {
@@ -66,10 +50,7 @@ class EncryptionKey
     }
 
     /**
-     * Make the object for the given public key.
-     *
-     * @param string $public_key
-     * @return $this
+     * Create an encryption key from the given public key.
      */
     public static function makeFrom(string $public_key): self
     {
@@ -77,9 +58,8 @@ class EncryptionKey
     }
 
     /**
-     * Sign the public key with the signature (mostly unique key by the user).
+     * Use the user's unique signature as a salt when deriving the encryption key.
      *
-     * @param string|null $signature
      * @return $this
      */
     public function sign(?string $signature): self
@@ -88,9 +68,8 @@ class EncryptionKey
     }
 
     /**
-     * Define what algorithm you want to use for generating an encryption key.
+     * Set the algorithm used to generate the encryption key.
      *
-     * @param string $algorithm
      * @return $this
      */
     public function useAlgorithm(string $algorithm): self
@@ -99,9 +78,8 @@ class EncryptionKey
     }
 
     /**
-     * Set number of the iteration
+     * Set the number of iterations.
      *
-     * @param int $iterations
      * @return $this
      */
     public function setIterations(int $iterations): self
@@ -112,7 +90,6 @@ class EncryptionKey
     /**
      * Set the key length.
      *
-     * @param int $length
      * @return $this
      */
     public function setLength(int $length): self
@@ -121,9 +98,8 @@ class EncryptionKey
     }
 
     /**
-     * Use binary output.
+     * Choose whether to return binary output.
      *
-     * @param bool $binary
      * @return $this
      */
     public function useBinary(bool $binary = true): self
@@ -132,9 +108,7 @@ class EncryptionKey
     }
 
     /**
-     * Get the public key only.
-     *
-     * @return string
+     * Get the public key.
      */
     public function getPublicKey(): string
     {
@@ -142,9 +116,7 @@ class EncryptionKey
     }
 
     /**
-     * Generate a final encryption key.
-     *
-     * @return string
+     * Generate the encryption key.
      */
     public function generate(): string
     {
@@ -153,7 +125,7 @@ class EncryptionKey
                 $this->algorithm,               // hash algorithm
                 $this->public_key,              // public key that will be transformed
                 $this->signature ?? '',     // salt (user signature)
-                $this->iterations,              // number if iterations, higher is better
+                $this->iterations,              // Number of iterations; higher values increase key-derivation work.
                 $this->length,                  // key length
                 $this->binary                   // request binary output
             );
@@ -163,11 +135,7 @@ class EncryptionKey
     }
 
     /**
-     * Set the $value for the given property only if its value is different.
-     * After setting a new value, request new key generation.
-     *
-     * @param mixed $value
-     * @param string $property
+     * Set a property when its value changes and invalidate the cached key.
      *
      * @return $this
      */

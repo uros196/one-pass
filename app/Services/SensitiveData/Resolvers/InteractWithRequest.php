@@ -7,16 +7,12 @@ use Illuminate\Http\Request;
 trait InteractWithRequest
 {
     /**
-     * Holds instance of the request.
-     *
-     * @var Request|null $request
+     * The current request.
      */
     protected ?Request $request = null;
 
     /**
-     * Check if the current method is 'store'.
-     *
-     * @return bool
+     * Check whether the current request is a store action.
      */
     protected function isStore(): bool
     {
@@ -25,9 +21,7 @@ trait InteractWithRequest
     }
 
     /**
-     * Check if the current method is 'update'
-     *
-     * @return bool
+     * Check whether the current request is an update action.
      */
     protected function isUpdate(): bool
     {
@@ -37,8 +31,6 @@ trait InteractWithRequest
 
     /**
      * Get the current route action.
-     *
-     * @return string
      */
     protected function currentRouteAction(): string
     {
@@ -46,9 +38,7 @@ trait InteractWithRequest
     }
 
     /**
-     * Get data type.
-     *
-     * @return string
+     * Get the data type.
      */
     protected function getType(): string
     {
@@ -56,9 +46,7 @@ trait InteractWithRequest
     }
 
     /**
-     * Get data ID.
-     *
-     * @return string|null
+     * Get the data ID.
      */
     protected function getId(): string|null
     {
@@ -66,9 +54,7 @@ trait InteractWithRequest
     }
 
     /**
-     * Get the request object.
-     *
-     * @return Request
+     * Get the current request.
      */
     protected function request(): Request
     {

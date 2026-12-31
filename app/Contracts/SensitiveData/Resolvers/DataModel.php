@@ -7,9 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 interface DataModel
 {
     /**
-     * Get the bound Model.
-     *
-     * @return Model
+     * Get the bound model.
      */
     public function get(): Model;
 }

@@ -18,9 +18,7 @@ class EncryptionKey extends Model
     ];
 
     /**
-     * Get related User.
-     *
-     * @return BelongsTo
+     * Get the related user.
      */
     public function user(): BelongsTo
     {

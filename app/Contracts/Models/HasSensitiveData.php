@@ -5,29 +5,23 @@ namespace App\Contracts\Models;
 interface HasSensitiveData
 {
     /**
-     * Define the list (or single) of the JsonResources.
+     * Define the resource class or a class for each operation.
      *
      * Available array keys: index, show, edit.
-     * If you use an array, all keys must be present.
-     *
-     * @return string|array
+     * If using an array, include every key.
      */
     public function dataResource(): string|array;
 
     /**
-     * Define the list (or single) of the FormRequests.
+     * Define the form request class or a class for each operation.
      *
      * Available array keys: store and update.
-     * If you use an array, all keys must be present.
-     *
-     * @return string|array
+     * If using an array, include every key.
      */
     public function dataFormRequest(): string|array;
 
     /**
      * Define the data registrar.
-     *
-     * @return string
      */
     public function dataRegistrar(): string;
 }

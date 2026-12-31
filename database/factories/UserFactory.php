@@ -45,14 +45,12 @@ class UserFactory extends Factory
     }
 
     /**
-     * Make required related data.
-     *
-     * @return self
+     * Create an encryption key for the user.
      */
     public function configure(): self
     {
         return $this->afterCreating(function (User $user) {
-            // make the public key, a unique part of the final encryption key
+            // Create the public key, a unique component of the final encryption key.
             $user->encryptionKey()->create([
                 'public_key' => EncryptionKey::makePublicKey()->getPublicKey()
             ]);

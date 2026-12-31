@@ -7,9 +7,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 interface DataResource
 {
     /**
-     * Get the bound JsonResource.
-     *
-     * @return JsonResource
+     * Get the bound JSON resource.
      */
     public function get(): JsonResource;
 }

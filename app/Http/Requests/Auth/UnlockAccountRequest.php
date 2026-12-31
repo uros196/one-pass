@@ -12,8 +12,6 @@ class UnlockAccountRequest extends LoginRequest
      * We use this request to validate user's password before unlock the account.
      * So basically we need the all functionalities form 'LoginRequest' because
      * we need to validate the user and login in on successful.
-     *
-     * @return void
      */
     protected function prepareForValidation(): void
     {
@@ -23,9 +21,7 @@ class UnlockAccountRequest extends LoginRequest
     }
 
     /**
-     * Proceed to the credential verification even if account is locked.
-     *
-     * @return bool
+     * Proceed with credential verification even if the account is locked.
      */
     protected function proceedEvenIfLocked(): bool
     {
@@ -33,9 +29,7 @@ class UnlockAccountRequest extends LoginRequest
     }
 
     /**
-     * Define a name to attach a validation error message to it.
-     *
-     * @return string
+     * Choose the field to which validation errors are attached.
      */
     protected function validationFieldName(): string
     {

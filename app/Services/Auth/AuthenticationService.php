@@ -10,10 +10,7 @@ use App\Models\User;
 class AuthenticationService
 {
     /**
-     * AuthenticationService constructor.
-     *
-     * @param RegistrationService $registration
-     * @param PasswordService $password
+     * Create the authentication service.
      */
     public function __construct(
         protected RegistrationService $registration,
@@ -24,10 +21,7 @@ class AuthenticationService
     }
 
     /**
-     * Register/create a user.
-     *
-     * @param RegistrationRequest $request
-     * @return User
+     * Register a user.
      */
     public function register(RegistrationRequest $request): User
     {
@@ -36,9 +30,6 @@ class AuthenticationService
 
     /**
      * Update the user's password.
-     *
-     * @param UpdatePasswordRequest $request
-     * @return User
      */
     public function updatePassword(UpdatePasswordRequest $request): User
     {
@@ -46,10 +37,7 @@ class AuthenticationService
     }
 
     /**
-     * Set user's new password.
-     *
-     * @param NewPasswordRequest $request
-     * @return mixed
+     * Set the user's password.
      */
     public function newPassword(NewPasswordRequest $request): mixed
     {

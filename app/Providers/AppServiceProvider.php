@@ -26,7 +26,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Vite::prefetch(concurrency: 3);
 
-        // configure Challenge Encryptor
+        // Configure the challenge encrypter.
         $this->app->singleton('challenge-encrypter', function ($app) {
             return new Encrypter(
                 key: EncryptionKey::makeFrom(request()->user()->encryptionKey->public_key)
@@ -40,7 +40,7 @@ class AppServiceProvider extends ServiceProvider
             );
         });
 
-        // configure Basic Encryptor
+        // Configure the basic encrypter.
         $this->app->singleton('basic-encrypter', function ($app) {
             return new Encrypter(
                 key: EncryptionKey::makeFrom(request()->user()->encryptionKey->public_key)

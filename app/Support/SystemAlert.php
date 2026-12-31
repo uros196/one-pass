@@ -8,18 +8,12 @@ use Illuminate\Support\Facades\Session;
 class SystemAlert implements Arrayable
 {
     /**
-     * SystemAlert constructor.
-     *
-     * @param string $status
-     * @param string|null $message
+     * Create a system alert.
      */
     public function __construct(protected string $status = 'info', protected ?string $message = null) {}
 
     /**
-     * Set success system alert message.
-     *
-     * @param string $message
-     * @return self
+     * Create a success alert with the given message.
      */
     public static function success(string $message): self
     {
@@ -27,10 +21,7 @@ class SystemAlert implements Arrayable
     }
 
     /**
-     * Set error system alert message.
-     *
-     * @param string $message
-     * @return self
+     * Create an error alert with the given message.
      */
     public static function error(string $message): self
     {
@@ -38,10 +29,7 @@ class SystemAlert implements Arrayable
     }
 
     /**
-     * Set warning system alert message.
-     *
-     * @param string $message
-     * @return self
+     * Create a warning alert with the given message.
      */
     public static function warning(string $message): self
     {
@@ -49,10 +37,7 @@ class SystemAlert implements Arrayable
     }
 
     /**
-     * Set info system alert message.
-     *
-     * @param string $message
-     * @return self
+     * Create an info alert with the given message.
      */
     public static function info(string $message): self
     {
@@ -60,9 +45,8 @@ class SystemAlert implements Arrayable
     }
 
     /**
-     * Set alert status.
+     * Set the alert status.
      *
-     * @param string $status
      * @return $this
      */
     public function setStatus(string $status): self
@@ -72,9 +56,8 @@ class SystemAlert implements Arrayable
     }
 
     /**
-     * Set alert message.
+     * Set the alert message.
      *
-     * @param string $message
      * @return $this
      */
     public function setMessage(string $message): self
@@ -84,9 +67,7 @@ class SystemAlert implements Arrayable
     }
 
     /**
-     * Get alert configuration.
-     *
-     * @return array
+     * Get the alert configuration.
      */
     public function getAlert(): array
     {
@@ -97,9 +78,7 @@ class SystemAlert implements Arrayable
     }
 
     /**
-     * Put a message into flash session.
-     *
-     * @return void
+     * Flash the alert message to the session.
      */
     public function toSession(): void
     {
@@ -110,8 +89,6 @@ class SystemAlert implements Arrayable
 
     /**
      * Get the instance as an array.
-     *
-     * @return array
      */
     public function toArray(): array
     {
@@ -119,9 +96,7 @@ class SystemAlert implements Arrayable
     }
 
     /**
-     * Read an alert message from the session.
-     *
-     * @return array
+     * Read the alert message from the session.
      */
     public static function read(): array
     {

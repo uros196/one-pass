@@ -9,9 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Session extends Model
 {
     /**
-     * Get related User.
-     *
-     * @return BelongsTo
+     * Get the related user.
      */
     public function user(): BelongsTo
     {
@@ -19,10 +17,7 @@ class Session extends Model
     }
 
     /**
-     * Order session by last activity.
-     *
-     * @param Builder $builder
-     * @return void
+     * Order sessions by most recent activity.
      */
     public function scopeOrdered(Builder $builder): void
     {

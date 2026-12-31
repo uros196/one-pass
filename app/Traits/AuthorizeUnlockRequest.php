@@ -5,9 +5,7 @@ namespace App\Traits;
 trait AuthorizeUnlockRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
-     *
-     * @return bool
+     * Determine whether the user is authorized to make this request.
      */
     public function authorize(): bool
     {
@@ -15,16 +13,14 @@ trait AuthorizeUnlockRequest
             $this->decryptEmail();
             return true;
         }
-        // if exception occurred, it means that encrypted string is not right
+        // An exception means that the encrypted value is invalid.
         catch (\Exception|\Throwable $exception) {
             return false;
         }
     }
 
     /**
-     * Decrypt email so we can use it later.
-     *
-     * @return string
+     * Decrypt the email address for later use.
      */
     public function decryptEmail(): string
     {

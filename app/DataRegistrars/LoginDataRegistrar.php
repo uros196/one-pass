@@ -12,10 +12,7 @@ use Illuminate\Support\Collection;
 class LoginDataRegistrar implements DataRegistrar
 {
     /**
-     * Store Login data into DB.
-     *
-     * @param FormRequest $request
-     * @return Model
+     * Store login data in the database.
      */
     public function store(FormRequest $request): Model
     {
@@ -26,12 +23,7 @@ class LoginDataRegistrar implements DataRegistrar
     }
 
     /**
-     * Update existing Login data.
-     *
-     * @param FormRequest $request
-     * @param Model $model
-     *
-     * @return void
+     * Update existing login data.
      */
     public function update(FormRequest $request, Model $model): void
     {
@@ -39,9 +31,7 @@ class LoginDataRegistrar implements DataRegistrar
     }
 
     /**
-     * Get the list of the user Login data.
-     *
-     * @return Collection|LengthAwarePaginator
+     * Get the user's login data.
      */
     public function list(): Collection|LengthAwarePaginator
     {

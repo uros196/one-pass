@@ -15,35 +15,23 @@ use Illuminate\Encryption\Encrypter;
 class ChallengeSignature
 {
     /**
-     * MasterKey constructor.
-     *
-     * Use 'ChallengeSignatureRequest' request for accessing data we need.
-     *
-     * @param ChallengeSignatureRequest $request
+     * Use the validated request to access the required data.
      */
     public function __construct(protected ChallengeSignatureRequest $request)
     {
-        // start validation in case someone tries to pass an empty request (created manually)
-        // or non-validated request
+        // Validate the request if it was created manually or has not yet been validated.
         if (empty($this->request->validated())) {
             $this->request->validateResolved();
         }
     }
 
     /**
-     * Holds current Challenge Signature.
-     *
-     * @var string|null $challenge_signature
+     * The current challenge signature.
      */
     protected static ?string $challenge_signature = null;
 
     /**
-     * Make the hashed Challenge Signature.
-     *
-     * @param string $master_password
-     * @param User $user
-     *
-     * @return string
+     * Derive a challenge signature from the master password and user ID.
      */
     public static function make(string $master_password, User $user): string
     {
@@ -56,10 +44,7 @@ class ChallengeSignature
     }
 
     /**
-     * Set the Challenge Signature.
-     *
-     * @param string $challenge_signature
-     * @return void
+     * Set the challenge signature.
      */
     public static function set(string $challenge_signature): void
     {
@@ -69,9 +54,7 @@ class ChallengeSignature
     }
 
     /**
-     * Get the Challenge Signature.
-     *
-     * @return string|null
+     * Get the current challenge signature.
      */
     public static function get(): string|null
     {
@@ -79,9 +62,7 @@ class ChallengeSignature
     }
 
     /**
-     * Check if a 'Challenge Signature' is set or not.
-     *
-     * @return bool
+     * Check whether a challenge signature has been set.
      */
     public static function exists(): bool
     {
@@ -89,9 +70,7 @@ class ChallengeSignature
     }
 
     /**
-     * Encrypt 'Challenge Signature'.
-     *
-     * @return string
+     * Encrypt the challenge signature.
      */
     public function encrypt(): string
     {
@@ -101,9 +80,7 @@ class ChallengeSignature
     }
 
     /**
-     * Decrypt 'Challenge Signature' using a provided encryption token.
-     *
-     * @return string
+     * Decrypt the challenge signature with the supplied encryption token.
      */
     public function decrypt(): string
     {
@@ -116,14 +93,11 @@ class ChallengeSignature
     }
 
     /**
-     * Get the 'Encryption Key', a key for encrypting/decrypting a 'Challenge Signature' from DB.
-     *
-     * @return EncryptionKey
+     * Get the key used to encrypt or decrypt the stored challenge signature.
      */
     protected function getEncryptionKey(): EncryptionKey
     {
-        // we 'salt' the token in case it becomes exposed,
-        // so it cannot be used outside the environment where is it created
+        // Bind the token to the request IP before deriving the encryption key.
         $public_key = TokenFactory::salt(
              $this->request->validated('encryption_token')
         );
@@ -132,9 +106,7 @@ class ChallengeSignature
     }
 
     /**
-     * Get the encrypter that is configured specifically for 'Challenge Signature'.
-     *
-     * @return Encrypter
+     * Get the encrypter configured for challenge signatures.
      */
     protected function encrypter(): Encrypter
     {

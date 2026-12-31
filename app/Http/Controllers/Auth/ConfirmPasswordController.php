@@ -13,7 +13,7 @@ use Inertia\Response;
 class ConfirmPasswordController extends Controller
 {
     /**
-     * Show the confirmation password view.
+     * Show the password confirmation view.
      */
     public function show(Request $request): Response|RedirectResponse
     {
@@ -31,9 +31,7 @@ class ConfirmPasswordController extends Controller
     }
 
     /**
-     * Create intended redirection.
-     *
-     * @return RedirectResponse
+     * Create the intended redirect.
      */
     protected function intendedRedirect(): RedirectResponse
     {

@@ -10,9 +10,7 @@ use Illuminate\Support\Collection;
 class IsAboutToExpire
 {
     /**
-     * Notify the users about data who expire soon.
-     *
-     * @return void
+     * Notify users about data that is close to expiring.
      */
     public function __invoke(): void
     {
@@ -26,9 +24,9 @@ class IsAboutToExpire
     }
 
     /**
-     * Get the data that are about to expire soon.
+     * Get the data that is due to expire soon.
      *
-     * @return Collection<int, ExpirableDataContract>
+     * @return Collection<int, DataExpirationTime>
      */
     protected function expiresSoon(): Collection
     {

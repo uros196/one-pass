@@ -14,9 +14,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 trait SensitiveDataConnections
 {
     /**
-     * Get related Logins data associated with the User.
-     *
-     * @return MorphToMany
+     * Get the user's related login data.
      */
     public function loginData(): MorphToMany
     {
@@ -25,9 +23,7 @@ trait SensitiveDataConnections
     }
 
     /**
-     * Get related Notes data associated with the User.
-     *
-     * @return MorphToMany
+     * Get the user's related note data.
      */
     public function noteData(): MorphToMany
     {
@@ -36,9 +32,7 @@ trait SensitiveDataConnections
     }
 
     /**
-     * Get related Bank Card data associated with the User.
-     *
-     * @return MorphToMany
+     * Get the user's related bank card data.
      */
     public function bankCardData(): MorphToMany
     {
@@ -47,9 +41,7 @@ trait SensitiveDataConnections
     }
 
     /**
-     * Get related ID Card data associated with the User.
-     *
-     * @return MorphToMany
+     * Get the user's related ID card data.
      */
     public function idCardData(): MorphToMany
     {
@@ -58,9 +50,7 @@ trait SensitiveDataConnections
     }
 
     /**
-     * Get related Passport data associated with the User.
-     *
-     * @return MorphToMany
+     * Get the user's related passport data.
      */
     public function passportData(): MorphToMany
     {
@@ -69,9 +59,7 @@ trait SensitiveDataConnections
     }
 
     /**
-     * Get related Driver License data associated with the User.
-     *
-     * @return MorphToMany
+     * Get the user's related driver license data.
      */
     public function driverLicenseData(): MorphToMany
     {

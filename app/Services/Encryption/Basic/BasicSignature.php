@@ -20,9 +20,7 @@ class BasicSignature
     protected const SESSION_KEY = '_basicEncryptionKey';
 
     /**
-     * Get the encryption key that uses for basic encryption/decryption.
-     *
-     * @return string|JsonResponse|RedirectResponse
+     * Get the key used for basic encryption and decryption.
      *
      * @throws \Psr\Container\ContainerExceptionInterface
      * @throws \Psr\Container\NotFoundExceptionInterface
@@ -39,10 +37,7 @@ class BasicSignature
     }
 
     /**
-     * Set the encryption key that uses for basic encryption/decryption.
-     *
-     * @param LoginRequest $request
-     * @return void
+     * Set the key used for basic encryption and decryption.
      */
     public static function set(LoginRequest $request): void
     {
@@ -53,18 +48,12 @@ class BasicSignature
     }
 
     /**
-     * Make the basic encryption key.
-     *
-     * @param User $user
-     * @param string $master_password
-     *
-     * @return string
+     * Derive the basic encryption key from the user's master password and ID.
      */
     protected static function make(User $user, #[\SensitiveParameter] string $master_password): string
     {
-        // make a simple signature by combining raw user Master Password and user ID
+        // Derive a signature from the user's master password and ID.
         $signature = hash('sha256', sprintf('%s.$1gN.%s', $master_password, $user->id));
-        // cut the final string so the Master Password cannot be guessed
         return Str::substr($signature, 0, 32);
     }
 }

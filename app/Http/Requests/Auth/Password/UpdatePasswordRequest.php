@@ -8,9 +8,7 @@ use Illuminate\Foundation\Http\FormRequest;
 class UpdatePasswordRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
-     *
-     * @return bool
+     * Determine whether the user is authorized to make this request.
      */
     public function authorize(): bool
     {
@@ -19,8 +17,6 @@ class UpdatePasswordRequest extends FormRequest
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
     public function rules(): array
     {

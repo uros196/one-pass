@@ -15,9 +15,6 @@ class VerifyEmailController extends Controller
 {
     /**
      * Display the email verification prompt.
-     *
-     * @param Request $request
-     * @return RedirectResponse|Response
      */
     public function show(Request $request): RedirectResponse|Response
     {
@@ -28,9 +25,6 @@ class VerifyEmailController extends Controller
 
     /**
      * Send a new email verification notification.
-     *
-     * @param Request $request
-     * @return RedirectResponse
      */
     public function store(Request $request): RedirectResponse
     {
@@ -45,9 +39,6 @@ class VerifyEmailController extends Controller
 
     /**
      * Mark the authenticated user's email address as verified.
-     *
-     * @param EmailVerificationRequest $request
-     * @return RedirectResponse
      */
     public function update(EmailVerificationRequest $request): RedirectResponse
     {

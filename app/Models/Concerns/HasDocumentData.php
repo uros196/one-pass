@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
 /**
  * @property string $id
- * @property DocumentTypes $types
+ * @property DocumentTypes $type
  * @property string $name
  * @property string $number
  * @property string $place_of_issue
@@ -29,9 +29,7 @@ trait HasDocumentData
     use HasUuids, HasMorphedUser;
 
     /**
-     * Define a global scope that applies condition for a certain document type that model represents.
-     *
-     * @return void
+     * Define a global scope that filters by the document type represented by the model.
      */
     protected static function bootHasDocumentData(): void
     {
@@ -41,17 +39,14 @@ trait HasDocumentData
     }
 
     /**
-     * Define properties value.
-     * Initialize method is something similar to constructor, it calls on creating new model instance.
-     *
-     * @return void
+     * Initialize model properties when a new instance is created.
      */
     protected function initializeHasDocumentData(): void
     {
-        // the table associated with the model
+        // Set the table associated with the model.
         $this->table = 'documents_data';
 
-        // the attributes that are mass assignable
+        // Set the attributes that are mass assignable.
         $this->fillable = [
             'type',
             'name',
@@ -79,10 +74,7 @@ trait HasDocumentData
     }
 
     /**
-     * Define the date when the data expires.
-     * This date is important for informing an owner about a document expiring when the time comes.
-     *
-     * @return DateTime|string|null
+     * Return the expiration date used to notify the owner when a document is due to expire.
      */
     public function dataExpiresAt(): DateTime|string|null
     {
@@ -90,10 +82,8 @@ trait HasDocumentData
     }
 
     /**
-     * Define an object that will provide the data for expiration notification.
-     * Keep in mind that the data must be visible (unencrypted).
-     *
-     * @return ExpirableNotificationContract
+     * Define the data provider for expiration notifications.
+     * The data must be visible (unencrypted).
      * @throws \Exception
      */
     public function expireNotificationDataProvider(): ExpirableNotificationContract
@@ -102,12 +92,10 @@ trait HasDocumentData
     }
 
     /**
-     * Define the list (or single) of the JsonResources.
+     * Define the resource class or a resource for each operation.
      *
      * Available array keys: index, show, edit.
      * If you use an array, all keys must be present.
-     *
-     * @return string|array
      */
     public function dataResource(): string|array
     {
@@ -119,12 +107,10 @@ trait HasDocumentData
     }
 
     /**
-     * Define the list (or single) of the FormRequests.
+     * Define the form request class or a request for each operation.
      *
      * Available array keys: store and update.
      * If you use an array, all keys must be present.
-     *
-     * @return string|array
      */
     public function dataFormRequest(): string|array
     {
@@ -133,8 +119,6 @@ trait HasDocumentData
 
     /**
      * Define the data registrar.
-     *
-     * @return string
      */
     public function dataRegistrar(): string
     {

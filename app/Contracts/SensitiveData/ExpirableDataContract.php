@@ -12,24 +12,18 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 interface ExpirableDataContract
 {
     /**
-     * Define the date when the data expires.
-     *
-     * @return DateTime|string|null
+     * Define when the data expires.
      */
     public function dataExpiresAt(): DateTime|string|null;
 
     /**
      * Define an object that will provide the data for expiration notification.
-     * Keep in mind that the data must be visible (unencrypted).
-     *
-     * @return ExpirableNotificationContract
+     * The data must be visible (unencrypted).
      */
     public function expireNotificationDataProvider(): ExpirableNotificationContract;
 
     /**
      * Define a relation to the data connection model.
-     *
-     * @return MorphOne
      */
     public function dataConnection(): MorphOne;
 }

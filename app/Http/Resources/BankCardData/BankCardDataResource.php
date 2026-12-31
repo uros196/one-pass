@@ -13,9 +13,6 @@ class BankCardDataResource extends JsonResource
      * Transform resource into an array.
      *
      * Used for listing.
-     *
-     * @param Request $request
-     * @return array
      */
     public function toArray(Request $request): array
     {

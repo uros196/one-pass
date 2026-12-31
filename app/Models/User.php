@@ -54,9 +54,7 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
-     * Get a related encryption key.
-     *
-     * @return HasOne
+     * Get the related encryption key.
      */
     public function encryptionKey(): HasOne
     {
@@ -65,8 +63,6 @@ class User extends Authenticatable implements MustVerifyEmail
 
     /**
      * Get the current session relation.
-     *
-     * @return HasOne
      */
     public function session(): HasOne
     {
@@ -75,9 +71,7 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
-     * Get the all related session.
-     *
-     * @return HasMany
+     * Get all related sessions.
      */
     public function sessions(): HasMany
     {

@@ -10,9 +10,6 @@ class DesignStaticController extends Controller
 {
     /**
      * Render design static React components.
-     *
-     * @param string $page
-     * @return Response
      */
     public function __invoke(string $page): Response
     {

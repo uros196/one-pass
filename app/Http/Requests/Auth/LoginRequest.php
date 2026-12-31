@@ -23,9 +23,7 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array
+     * Get the validation rules for the request.
      */
     public function rules(): array
     {
@@ -36,22 +34,18 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * After validation passed, try to authenticate the user.
-     *
-     * @return void
+     * Authenticate the user after validation succeeds.
      */
     protected function passedValidation(): void
     {
         $this->authenticate();
 
-        // set the key for basic system of encryption/decryption
+        // Set the key for the basic encryption system.
         BasicSignature::set($this);
     }
 
     /**
      * Attempt to authenticate the request's credentials.
-     *
-     * @return void
      * @throws ValidationException
      */
     public function authenticate(): void
@@ -62,7 +56,7 @@ class LoginRequest extends FormRequest
 
         if (!Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
 
-            // increase a failed login attempt
+            // Record a failed login attempt.
             RateLimiter::hit($this->throttleKey());
             $this->failedAttempt();
 
@@ -75,7 +69,7 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Ensure the login request is not rate limited.
+     * Handle a failed login attempt and lock the account when attempts are exhausted.
      *
      * @throws ValidationException
      */
@@ -87,20 +81,19 @@ class LoginRequest extends FormRequest
         }
 
         if (
-            // if the account is already lock, do not take any action
+            // If the account is already locked, do not take any action.
             !$this->isAccountLocked()
-            // market user's account as locked
+            // Mark the user's account as locked.
             && User::where('email', $this->validated('email'))->first()?->markAsLocked()
         ) {
             event(new Lockout($this));
 
-            // remove rate limiter when an account is locked
-            // if the user reacts immediately, he can confirm the password without waiting
+            // Clear the rate limiter when an account is locked so the user can confirm their password without waiting.
             RateLimiter::clear($this->throttleKey());
 
             $this->throwValidationError(['account' => __('auth.locked')]);
         }
-        // this is a case if email does not exist in our system
+        // Return a rate-limit error when the account was not newly locked.
         else {
             $seconds = RateLimiter::availableIn($this->throttleKey());
 
@@ -116,14 +109,12 @@ class LoginRequest extends FormRequest
 
     /**
      * Regenerate the session.
-     *
-     * @return void
      */
     protected function regenerateSession(): void
     {
         $this->session()->regenerate();
 
-        // mark that password is confirmed so the user can access to sensitive part of the application immediately
+        // Mark the password as confirmed so the user can immediately access sensitive parts of the application.
         Session::passwordConfirmed();
     }
 
@@ -136,9 +127,7 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Check if the account is locked.
-     *
-     * @return bool
+     * Check whether the account is locked.
      */
     protected function isAccountLocked(): bool
     {
@@ -146,10 +135,8 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Indicates that we need to proceed to verification process event if the account is locked.
-     * (default: if the account is locked, we immediately stop the verification and show the error message)
-     *
-     * @return bool
+     * Determine whether authentication should continue when the account is locked.
+     * By default, authentication stops and reports an error.
      */
     protected function proceedEvenIfLocked(): bool
     {
@@ -157,10 +144,7 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Inform about failed validation.
-     *
-     * @param string $message
-     * @return void
+     * Raise a validation error.
      *
      * @throws ValidationException
      */
@@ -172,9 +156,7 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Define a name to attach a validation error message to it.
-     *
-     * @return string
+     * Get the field name for the validation error.
      */
     protected function validationFieldName(): string
     {
@@ -182,10 +164,7 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Throws validation exception.
-     *
-     * @param array $messages
-     * @return void
+     * Throw a validation exception.
      */
     protected function throwValidationError(array $messages): void
     {

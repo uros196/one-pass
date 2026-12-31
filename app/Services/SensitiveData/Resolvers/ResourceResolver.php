@@ -13,16 +13,12 @@ class ResourceResolver implements DataResource
     use InteractWithRequest;
 
     /**
-     * Holds resolved JsonResource object.
-     *
-     * @var JsonResource $resource
+     * The resolved JSON resource.
      */
     protected JsonResource $resource;
 
     /**
-     * Get the resolved JsonResource object based on the data type.
-     *
-     * @return JsonResource
+     * Get the resolved resource for the data type.
      */
     public function get(): JsonResource
     {
@@ -30,7 +26,7 @@ class ResourceResolver implements DataResource
     }
 
     /**
-     * Resolve data resource.
+     * Resolve the resource for the current data type.
      *
      * @return $this
      */
@@ -49,9 +45,7 @@ class ResourceResolver implements DataResource
     }
 
     /**
-     * Get 'HasSensitiveData' object.
-     *
-     * @return HasSensitiveData
+     * Get the model implementing HasSensitiveData.
      */
     protected function model(): HasSensitiveData
     {

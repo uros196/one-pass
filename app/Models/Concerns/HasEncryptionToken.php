@@ -12,9 +12,7 @@ use Illuminate\Support\Str;
 trait HasEncryptionToken
 {
     /**
-     * Get the related encryption token (based on the current session).
-     *
-     * @return HasOne
+     * Get the encryption token for the current session.
      */
     public function encryptionToken(): HasOne
     {
@@ -24,17 +22,13 @@ trait HasEncryptionToken
 
     /**
      * Create the encryption token.
-     * This token will be used for decrypting 'Challenge Signature'.
+     * This token is used to encrypt and decrypt the challenge signature.
      *
-     * This short-life token allows us the ability to 'unlock' encrypted data without
-     * providing 'Master Password' every time.
-     *
-     * @param ChallengeSignatureRequest $request
-     * @return string
+     * This short-lived token lets users unlock encrypted data without entering the master password each time.
      */
     public function createToken(ChallengeSignatureRequest $request): string
     {
-        // delete existing token (if any) every time when new token is requested
+        // Delete any existing token whenever a new one is requested.
         $this->encryptionToken?->delete();
 
         $token = $this->generateTokenString();
@@ -48,13 +42,13 @@ trait HasEncryptionToken
             'expires_at' => now()->addMinutes(config('auth.encryption_token.expire'))
         ]);
 
-        // modify the main request and inject created token and request FULL validation
+        // Add the created token to the request and enable full validation.
         request()->merge([
             'encryption_token'  => $token,
             'validate_all'      => true
         ]);
 
-        // use modified request (with the token) to encrypt a Challenge Signature
+        // Use the updated request, including the token, to encrypt the challenge signature.
         $model->forceFill([
             'signature' => app(ChallengeSignature::class)->encrypt(),
         ])->save();
@@ -63,9 +57,7 @@ trait HasEncryptionToken
     }
 
     /**
-     * Generate token string.
-     *
-     * @return string
+     * Generate a token string.
      */
     public function generateTokenString(): string
     {
@@ -76,9 +68,7 @@ trait HasEncryptionToken
     }
 
     /**
-     * Generate foreign key value.
-     *
-     * @return string
+     * Generate the session foreign key.
      */
     protected function sessionForeignKey(): string
     {
@@ -92,18 +82,16 @@ trait HasEncryptionToken
     }
 
     /**
-     * Regenerate foreign key for existing encryption token.
-     *
-     * @return void
+     * Regenerate the foreign key for the existing encryption token.
      */
     public function regenerateTokenForeignKey(): void
     {
-        // load the relation if not loaded
+        // Load the relation if it is not already loaded.
         if (!$this->relationLoaded('encryptionToken')) {
             $this->load('encryptionToken');
         }
 
-        // clear previous value
+        // Clear the previous value.
         session()->forget('_sessionForeignKey');
 
         $this->encryptionToken?->forceFill([

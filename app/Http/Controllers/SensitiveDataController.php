@@ -27,7 +27,7 @@ class SensitiveDataController extends Controller
      */
     public function create()
     {
-        // TODO: this function maybe not needed
+        // TODO: Remove this method if it is unnecessary.
     }
 
     /**
@@ -39,7 +39,7 @@ class SensitiveDataController extends Controller
             $registrar->store($request->get());
         });
 
-        // TODO: return the response to the app
+        // TODO: Return the operation result to the client.
         return back();
     }
 
@@ -48,7 +48,7 @@ class SensitiveDataController extends Controller
      */
     public function show(DataResource $resource): Response
     {
-        // TODO: if is the simple data return (data shown in the modal), then remove Inertia response
+        // TODO: Return simple modal data without an Inertia response.
 
         return Inertia::render('', [
             'resource' => $resource->get()
@@ -60,7 +60,7 @@ class SensitiveDataController extends Controller
      */
     public function edit(DataResource $resource): Response
     {
-        // TODO: if is the simple data return (data shown in the modal), then remove Inertia response
+        // TODO: Return simple modal data without an Inertia response.
 
         return Inertia::render('', [
             'resource' => $resource->get()
@@ -76,7 +76,7 @@ class SensitiveDataController extends Controller
             $registrar->update($request->get(), $model->get());
         });
 
-        // TODO: return the response to the app
+        // TODO: Return the operation result to the client.
     }
 
     /**
@@ -86,6 +86,6 @@ class SensitiveDataController extends Controller
     {
         $model->get()->delete();
 
-        // TODO: return the response to the app
+        // TODO: Return the operation result to the client.
     }
 }

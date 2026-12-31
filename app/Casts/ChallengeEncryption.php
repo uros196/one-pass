@@ -16,10 +16,7 @@ use Illuminate\Database\Eloquent\Model;
 class ChallengeEncryption implements Castable
 {
     /**
-     * Get the name of the caster class to use when casting from / to this cast target.
-     *
-     * @param array $arguments
-     * @return CastsAttributes
+     * Create the caster for this target.
      */
     public static function castUsing(array $arguments): CastsAttributes
     {
@@ -52,7 +49,7 @@ class ChallengeEncryption implements Castable
                     return null;
                 }
 
-                // TODO: maybe return 'encryption_token' validation error
+                // TODO: Consider returning an encryption_token validation error instead.
                 if (!ChallengeSignature::exists()) {
                     throw new \InvalidArgumentException('Encryption Error! Challenge Signature is missing.');
                 }
@@ -61,9 +58,7 @@ class ChallengeEncryption implements Castable
             }
 
             /**
-             * Get the encrypter object.
-             *
-             * @return Encrypter
+             * Get the encrypter.
              */
             protected function encrypter(): Encrypter
             {
@@ -71,16 +66,11 @@ class ChallengeEncryption implements Castable
             }
 
             /**
-             * Implement value casting if requested.
-             *
-             * @param string $key
-             * @param mixed $value
-             *
-             * @return mixed
+             * Apply the requested cast to the value.
              */
             protected function cast(string $key, mixed $value): mixed
             {
-                // set requested casts so 'HasAttributes' can work with
+                // Set the requested casts so HasAttributes can use them.
                 $this->casts = $this->ensureCastsAreStringValues(array_merge(
                     $this->casts, [$key => head($this->arguments)]
                 ));
@@ -91,9 +81,7 @@ class ChallengeEncryption implements Castable
             }
 
             /**
-             * This method is taken from the model so 'HasAttributes' can work with.
-             *
-             * @return bool
+             * This method is taken from the model so HasAttributes can use it.
              */
             public function getIncrementing(): bool
             {
@@ -103,16 +91,12 @@ class ChallengeEncryption implements Castable
     }
 
     /**
-     * If you want to apply casting method to your encrypted value,
-     * use this method and pass cast method you want.
+     * To cast an encrypted value after decryption, pass the desired cast to this method.
      *
-     * It works exactly the same as on model -> date:Y-d-m
-     *  You can pass Laravel casts or custom cast class.
+     * The syntax matches model casts, such as date:Y-d-m.
+     * You can pass a Laravel cast or a custom cast class.
      *
-     * This cast will be applied after the value is decrypted.
-     *
-     * @param string $cast
-     * @return string
+     * The cast is applied after decryption.
      */
     public static function after(string $cast): string
     {

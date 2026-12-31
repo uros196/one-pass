@@ -8,9 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 trait LockedAccount
 {
     /**
-     * Send 'account locked' notification to user containing a link for unlocking.
-     *
-     * @return void
+     * Send the user an account-locked notification with a link to unlock the account.
      */
     public function sendUnlockNotification(): void
     {
@@ -18,10 +16,7 @@ trait LockedAccount
     }
 
     /**
-     * Append 'is_locked => true' condition.
-     *
-     * @param Builder $builder
-     * @return void
+     * Add the `is_locked = true` condition.
      */
     public function scopeLocked(Builder $builder): void
     {
@@ -29,12 +24,7 @@ trait LockedAccount
     }
 
     /**
-     * Check if the account is locked (find an account based on 'email').
-     *
-     * @param Builder $builder
-     * @param string $email
-     *
-     * @return bool
+     * Check whether the account with this email address is locked.
      */
     public function scopeIsAccountLocked(Builder $builder, string $email): bool
     {
@@ -42,9 +32,7 @@ trait LockedAccount
     }
 
     /**
-     * Check if an account is locked (based on the data from the current model).
-     *
-     * @return bool
+     * Check whether the current account is locked.
      */
     public function isLocked(): bool
     {
@@ -52,9 +40,7 @@ trait LockedAccount
     }
 
     /**
-     * Mark the account as locked.
-     *
-     * @return bool
+     * Lock the account.
      */
     public function markAsLocked(): bool
     {
@@ -62,9 +48,7 @@ trait LockedAccount
     }
 
     /**
-     * Make the account as unlocked.
-     *
-     * @return bool
+     * Unlock the account.
      */
     public function unlockAccount(): bool
     {

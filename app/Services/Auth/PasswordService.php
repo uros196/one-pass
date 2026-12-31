@@ -13,9 +13,6 @@ class PasswordService
 {
     /**
      * Update the user's password.
-     *
-     * @param UpdatePasswordRequest $request
-     * @return User
      */
     public function update(UpdatePasswordRequest $request): User
     {
@@ -25,16 +22,11 @@ class PasswordService
     }
 
     /**
-     * Set user's new password.
-     *
-     * @param NewPasswordRequest $request
-     * @return mixed
+     * Reset the user's password.
      */
     public function new(NewPasswordRequest $request): mixed
     {
-        // Here we will attempt to reset the user's password. If it is successful we
-        // will update the password on an actual user model and persist it to the
-        // database. Otherwise we will parse the error and return the response.
+        // Reset the password with the supplied token and update the user model on success.
         return \Illuminate\Support\Facades\Password::reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),
             function ($user) use ($request) {
@@ -43,20 +35,14 @@ class PasswordService
                     'remember_token' => Str::random(60),
                 ])->save();
 
-                // fire password reset event
+                // Dispatch the password reset event.
                 event(new PasswordReset($user));
             }
         );
     }
 
     /**
-     * Determine if the user needs to confirm the password in order to access
-     * the secured area of the application.
-     *
-     * @param Request $request
-     * @param int|null $passwordTimeoutSeconds
-     *
-     * @return bool
+     * Determine whether the user must confirm their password to access the protected area.
      */
     public function shouldConfirm(Request $request, ?int $passwordTimeoutSeconds = null): bool
     {

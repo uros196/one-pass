@@ -8,17 +8,10 @@ use App\Services\SensitiveData\Router;
 
 class BankCardProvider implements ExpirableNotificationContract
 {
-    /**
-     * BankCardProvider constructor.
-     *
-     * @param BankCardData $model
-     */
     public function __construct(protected BankCardData $model) {}
 
     /**
-     * Define an icon that will be displayed.
-     *
-     * @return string
+     * Get the icon to display.
      */
     public function icon(): string
     {
@@ -27,9 +20,7 @@ class BankCardProvider implements ExpirableNotificationContract
     }
 
     /**
-     * Define a name that will be displayed.
-     *
-     * @return string
+     * Get the name to display.
      */
     public function name(): string
     {
@@ -37,9 +28,7 @@ class BankCardProvider implements ExpirableNotificationContract
     }
 
     /**
-     * Define the edit/show link that will be routed to.
-     *
-     * @return string
+     * Get the link to edit or view the data.
      */
     public function link(): string
     {

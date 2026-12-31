@@ -73,9 +73,7 @@ class BankCardData extends Model implements HasSensitiveData, ExpirableDataContr
     }
 
     /**
-     * Get the card hidden number.
-     *
-     * @return Attribute
+     * Get the masked card number.
      */
     public function cardHiddenNumber(): Attribute
     {
@@ -83,31 +81,24 @@ class BankCardData extends Model implements HasSensitiveData, ExpirableDataContr
             $identifier_length = strlen((string)$this->identifier);
             $hidden = str_repeat('•', ($this->number_length - $identifier_length));
 
-            // try to match a card number format with a card type
+            // Use the card type's format when one is available.
             return $this->type->config()?->format("{$hidden}{$this->identifier}")
-                // if type is NONE, use a default format
+                // Fall back to the default format when the card type is unknown.
                 ?? "•••• •••• •••• $this->identifier";
         });
     }
 
     /**
-     * Define the date when the data expires.
-     * This date is important for informing an owner about a document expiring when the time comes.
-     *
-     * @return DateTime|string|null
+     * Get the card's expiration date for owner notifications.
      */
     public function dataExpiresAt(): DateTime|string|null
     {
-        // because we remember only the month and year of the expiration date,
-        // we need to modify such a date by adding the last date of the current month
+        // The stored date contains only the expiration month and year, so use the month's last day.
         return $this->expire_date?->endOfMonth();
     }
 
     /**
-     * Define an object that will provide the data for expiration notification.
-     * Keep in mind that the data must be visible (unencrypted).
-     *
-     * @return ExpirableNotificationContract
+     * Provide unencrypted card data for expiration notifications.
      */
     public function expireNotificationDataProvider(): ExpirableNotificationContract
     {
@@ -115,12 +106,10 @@ class BankCardData extends Model implements HasSensitiveData, ExpirableDataContr
     }
 
     /**
-     * Define the list (or single) of the JsonResources.
+     * Define the resource class or a class for each operation.
      *
      * Available array keys: index, show, edit.
-     * If you use an array, all keys must be present.
-     *
-     * @return string|array
+     * If using an array, include every key.
      */
     public function dataResource(): string|array
     {
@@ -132,12 +121,10 @@ class BankCardData extends Model implements HasSensitiveData, ExpirableDataContr
     }
 
     /**
-     * Define the list (or single) of the FormRequests.
+     * Define the form request class or a class for each operation.
      *
      * Available array keys: store and update.
-     * If you use an array, all keys must be present.
-     *
-     * @return string|array
+     * If using an array, include every key.
      */
     public function dataFormRequest(): string|array
     {
@@ -146,8 +133,6 @@ class BankCardData extends Model implements HasSensitiveData, ExpirableDataContr
 
     /**
      * Define the data registrar.
-     *
-     * @return string
      */
     public function dataRegistrar(): string
     {

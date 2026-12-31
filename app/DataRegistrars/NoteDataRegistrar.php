@@ -12,10 +12,7 @@ use Illuminate\Support\Collection;
 class NoteDataRegistrar implements DataRegistrar
 {
     /**
-     * Store Note data into DB.
-     *
-     * @param FormRequest $request
-     * @return Model
+     * Store note data in the database.
      */
     public function store(FormRequest $request): Model
     {
@@ -26,12 +23,7 @@ class NoteDataRegistrar implements DataRegistrar
     }
 
     /**
-     * Update existing Note data.
-     *
-     * @param FormRequest $request
-     * @param Model $model
-     *
-     * @return void
+     * Update existing note data.
      */
     public function update(FormRequest $request, Model $model): void
     {
@@ -39,9 +31,7 @@ class NoteDataRegistrar implements DataRegistrar
     }
 
     /**
-     * Get the list of the user Note data.
-     *
-     * @return Collection|LengthAwarePaginator
+     * Get the user's note data.
      */
     public function list(): Collection|LengthAwarePaginator
     {

@@ -15,13 +15,11 @@ enum CardColors: int
     case YELLOW = 9;
 
     /**
-     * Get the background color based on the selected color.
-     *
-     * @return string
+     * Get the background color for the selected color.
      */
     public function backgroundColor(): string
     {
-        // TODO: implement other colors
+        // TODO: Add mappings for the remaining colors.
 
         return match ($this) {
             default => 'rgb(91, 159, 217)'
@@ -29,13 +27,11 @@ enum CardColors: int
     }
 
     /**
-     * Get the text color based on selected color.
-     *
-     * @return string
+     * Get the text color for the selected color.
      */
     public function fontColor(): string
     {
-        // TODO: implement other colors
+        // TODO: Add mappings for the remaining colors.
 
         return match ($this) {
             default => 'white'
@@ -43,9 +39,7 @@ enum CardColors: int
     }
 
     /**
-     * Get color label.
-     *
-     * @return string
+     * Get the color label.
      */
     public function label(): string
     {
@@ -63,9 +57,7 @@ enum CardColors: int
     }
 
     /**
-     * Get an array of enum values and their corresponding labels.
-     *
-     * @return array
+     * Get the enum values and their corresponding labels.
      */
     public static function options(): array
     {

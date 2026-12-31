@@ -11,16 +11,12 @@ class ModelResolver implements DataModel
     use InteractWithRequest;
 
     /**
-     * Holds instance of a resolved model.
-     *
-     * @var Model $model
+     * The resolved model.
      */
     protected Model $model;
 
     /**
      * Get the resolved model.
-     *
-     * @return Model
      */
     public function get(): Model
     {
@@ -28,10 +24,7 @@ class ModelResolver implements DataModel
     }
 
     /**
-     * Resolve the model, empty or with the data.
-     * It depends on the required action.
-     *
-     * @return self
+     * Resolve an empty model or the model containing the requested data, depending on the action.
      *
      * @throws ModelNotFoundException
      */

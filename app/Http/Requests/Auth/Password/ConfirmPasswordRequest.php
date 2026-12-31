@@ -7,9 +7,7 @@ use App\Http\Requests\Auth\LoginRequest;
 class ConfirmPasswordRequest extends LoginRequest
 {
     /**
-     * Get the email from the authenticated user and prepare it for validation.
-     *
-     * @return void
+     * Get the authenticated user's email and prepare it for validation.
      */
     protected function prepareForValidation(): void
     {
@@ -19,9 +17,7 @@ class ConfirmPasswordRequest extends LoginRequest
     }
 
     /**
-     * Define a name to attach a validation error message to it.
-     *
-     * @return string
+     * Choose the field to which validation errors are attached.
      */
     protected function validationFieldName(): string
     {

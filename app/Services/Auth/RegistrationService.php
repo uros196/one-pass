@@ -10,16 +10,13 @@ use Illuminate\Support\Facades\Auth;
 class RegistrationService
 {
     /**
-     * Register/create a user.
-     *
-     * @param RegistrationRequest $request
-     * @return User
+     * Register a user.
      */
     public function __invoke(RegistrationRequest $request): User
     {
         $user = User::create($request->validated());
 
-        // fire registered event
+        // Dispatch the registration event.
         event(new Registered($user));
 
         Auth::login($user);

@@ -5,23 +5,17 @@ namespace App\Contracts\SensitiveData;
 interface ExpirableNotificationContract
 {
     /**
-     * Define an icon that will be displayed.
-     *
-     * @return string
+     * Define the icon to display.
      */
     public function icon(): string;
 
     /**
-     * Define a name that will be displayed.
-     *
-     * @return string
+     * Define the name to display.
      */
     public function name(): string;
 
     /**
-     * Define the edit/show link that will be routed to.
-     *
-     * @return string
+     * Get the link to edit or view the data.
      */
     public function link(): string;
 }

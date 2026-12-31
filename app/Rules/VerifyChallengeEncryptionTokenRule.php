@@ -11,9 +11,7 @@ use Illuminate\Http\Request;
 class VerifyChallengeEncryptionTokenRule implements ValidationRule
 {
     /**
-     * VerifyEncryptionTokenRule constructor.
-     *
-     * @param Request $request
+     * Create the validation rule for the current request.
      */
     public function __construct(protected Request $request) {}
 
@@ -30,26 +28,24 @@ class VerifyChallengeEncryptionTokenRule implements ValidationRule
         }
 
         if (!TokenFactory::verify($encryptedToken, $value)) {
-            // invalid token is submitted
+            // The submitted token is invalid.
             $fail(__('encryption.token.failed'));
             return;
         }
 
         if (TokenFactory::isExpired($encryptedToken)) {
-            // if token ends his short life, delete it from the DB
+            // Delete the token after it expires.
             $encryptedToken->delete();
             $fail(__('encryption.token.expired'));
         }
     }
 
     /**
-     * Get the encrypted token from the DB.
-     *
-     * @return EncryptionToken|null
+     * Get the encrypted token from the database.
      */
     protected function getEncryptedToken(): ?EncryptionToken
     {
-        // reload 'encryptionToken' relation
+        // Reload the encryptionToken relation.
         $user = $this->request->user()->load('encryptionToken');
 
         return $user->encryptionToken;

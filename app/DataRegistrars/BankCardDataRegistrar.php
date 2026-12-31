@@ -14,10 +14,7 @@ use Jlorente\Laravel\CreditCards\Facades\CreditCardValidator;
 class BankCardDataRegistrar implements DataRegistrar
 {
     /**
-     * Store Bank Card data into DB.
-     *
-     * @param FormRequest $request
-     * @return Model
+     * Store bank card data in the database.
      */
     public function store(FormRequest $request): Model
     {
@@ -33,12 +30,7 @@ class BankCardDataRegistrar implements DataRegistrar
     }
 
     /**
-     * Update existing Bank Card data.
-     *
-     * @param FormRequest $request
-     * @param Model $model
-     *
-     * @return void
+     * Update existing bank card data.
      */
     public function update(FormRequest $request, Model $model): void
     {
@@ -51,22 +43,17 @@ class BankCardDataRegistrar implements DataRegistrar
     }
 
     /**
-     * Get the list of the user Bank Card data.
-     *
-     * @return Collection|LengthAwarePaginator
+     * Get the user's bank card data.
      */
     public function list(): Collection|LengthAwarePaginator
     {
         return auth()->user()->bankCardData
-            // load relation that handles expiration date
+            // Load the relation that handles expiration dates.
             ->load('dataConnection.dataExpirationDate');
     }
 
     /**
      * Get the card type based on the card number.
-     *
-     * @param FormRequest $request
-     * @return BankCardTypes
      */
     protected function getCardType(FormRequest $request): BankCardTypes
     {
@@ -76,10 +63,7 @@ class BankCardDataRegistrar implements DataRegistrar
     }
 
     /**
-     * Get the card number length so we can later properly display the hidden card number.
-     *
-     * @param FormRequest $request
-     * @return int
+     * Get the card number length for displaying the masked number.
      */
     protected function getCardNumberLength(FormRequest $request): int
     {
@@ -87,10 +71,7 @@ class BankCardDataRegistrar implements DataRegistrar
     }
 
     /**
-     * Get the card identified (last four digits).
-     *
-     * @param FormRequest $request
-     * @return string
+     * Get the card identifier (last four digits).
      */
     protected function getIdentifier(FormRequest $request): string
     {

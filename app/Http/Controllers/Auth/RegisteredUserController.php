@@ -21,11 +21,6 @@ class RegisteredUserController extends Controller
 
     /**
      * Handle an incoming registration request.
-     *
-     * @param RegistrationRequest $request
-     * @param RegistrationService $service
-     *
-     * @return RedirectResponse
      */
     public function store(RegistrationRequest $request, RegistrationService $service): RedirectResponse
     {

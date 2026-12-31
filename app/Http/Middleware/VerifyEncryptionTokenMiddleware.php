@@ -16,10 +16,10 @@ class VerifyEncryptionTokenMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        // 'ChallengeMasterKeyRequest' will verify token validity
+        // Validate the encryption token and decrypt the challenge signature.
         app(ChallengeSignature::class)->decrypt();
 
-        // regenerate encryption token foreign key after successful validation
+        // Regenerate the encryption token's foreign key after validation succeeds.
         $request->user()->regenerateTokenForeignKey();
 
         return $next($request);
